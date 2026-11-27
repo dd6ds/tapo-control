@@ -1,0 +1,132 @@
+# English
+[common]
+on = "On"
+off = "Off"
+yes = "Yes"
+no = "No"
+error = "Error"
+
+[err]
+invalid_auth = "Login failed – please check the password of your TP-Link/Tapo account"
+locked = "The camera has temporarily blocked logins – please try again in {sec} s"
+device = "Camera reported an error"
+connect = "Connection failed: {err}"
+
+[cli]
+need_host = "Please specify the camera IP with --host"
+need_password = "Please specify the Tapo password with --password or TAPO_PASSWORD"
+no_gui = "This build has no graphical interface. Help: tapo-control --help"
+
+[status]
+connecting = "Connecting to {host} …"
+connected_via = "Connected ({proto})"
+connected = "Connected to {name} ({model})"
+disconnected = "Disconnected"
+ok = "Done"
+calibrating = "Calibrating motor …"
+preset_saved = "Position “{name}” saved"
+rebooting = "Camera is rebooting …"
+
+[discover]
+searching = "Searching for cameras on the network …"
+none = "No cameras found"
+found = "{n} camera(s) found"
+untested = "Model not tested (supported: C510W, C630)"
+
+[side]
+found = "On the network"
+search = "Search"
+connect = "Connect"
+saved = "Saved"
+remove = "Remove"
+manual = "Add camera manually"
+
+[dlg]
+title = "Connect to camera"
+host = "IP address"
+name = "Name"
+password = "Tapo password"
+password_hint = "Password of your TP-Link/Tapo account – the same one you use to log in to the app. Your account e-mail or username is not needed: locally the camera only checks the password (internally the program logs in as “admin”)."
+rtsp_title = "Live view (camera account)"
+rtsp_user = "Username"
+rtsp_password = "Password"
+rtsp_hint = "Create it in the Tapo app: camera › Settings › Advanced Settings › Camera Account."
+save = "Save camera"
+save_password = "Save passwords"
+
+[main]
+choose = "Select or search for a camera on the left"
+disconnect = "Disconnect"
+refresh = "Refresh status"
+
+[live]
+title = "Live view"
+start = "Start"
+stop = "Stop"
+sd = "SD"
+hd = "HD"
+copy_url = "Copy RTSP URL"
+external = "Open externally"
+external_hint = "Open in the default player (e.g. VLC) – including audio"
+need_account = "Enter the camera account to see the live view (connect dialog)"
+privacy = "Privacy mode is on"
+connecting = "Connecting live view …"
+unsupported = "Video format {codec} is not decoded internally – please use “Open externally”"
+error = "Live view error: {err}"
+stopped = "Live view stopped"
+
+[ptz]
+title = "Pan & Tilt"
+step = "Step size"
+keys_hint = "Tip: arrow keys move the camera"
+calibrate = "Calibrate motor"
+
+[presets]
+title = "Saved positions"
+none = "No positions saved"
+goto = "Go to position"
+delete = "Delete"
+name = "Position name"
+save = "Save"
+
+[ctl]
+title = "Settings"
+privacy = "Privacy mode"
+motion = "Motion detection"
+sensitivity = "Sensitivity:"
+person = "Person detection"
+autotrack = "Motion tracking"
+alarm = "Alarm on detection"
+led = "Status LED"
+flip = "Rotate image (180°)"
+nightvision = "Night vision:"
+spotlight = "Spotlight:"
+siren = "Siren:"
+siren_start = "Trigger"
+siren_stop = "Stop"
+volume = "Volume"
+unsupported = "Not supported by this camera"
+
+[nv]
+auto = "Auto"
+on = "On"
+off = "Off"
+
+[sens]
+low = "Low"
+normal = "Normal"
+high = "High"
+
+[info]
+title = "Device information"
+model = "Model"
+name = "Name"
+firmware = "Firmware"
+hardware = "Hardware"
+mac = "MAC address"
+protocol = "Protocol"
+sdcard = "SD card"
+
+[sys]
+reboot = "Reboot camera"
+reboot_confirm = "Really reboot?"

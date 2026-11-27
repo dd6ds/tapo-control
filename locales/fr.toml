@@ -1,0 +1,132 @@
+# Français
+[common]
+on = "Activé"
+off = "Désactivé"
+yes = "Oui"
+no = "Non"
+error = "Erreur"
+
+[err]
+invalid_auth = "Échec de connexion – vérifiez le mot de passe de votre compte TP-Link/Tapo"
+locked = "La caméra a temporairement bloqué la connexion – réessayez dans {sec} s"
+device = "La caméra signale une erreur"
+connect = "Échec de la connexion : {err}"
+
+[cli]
+need_host = "Indiquez l’adresse IP de la caméra avec --host"
+need_password = "Indiquez le mot de passe Tapo avec --password ou TAPO_PASSWORD"
+no_gui = "Cette version n’a pas d’interface graphique. Aide : tapo-control --help"
+
+[status]
+connecting = "Connexion à {host} …"
+connected_via = "Connecté ({proto})"
+connected = "Connecté à {name} ({model})"
+disconnected = "Déconnecté"
+ok = "Terminé"
+calibrating = "Calibrage du moteur …"
+preset_saved = "Position « {name} » enregistrée"
+rebooting = "La caméra redémarre …"
+
+[discover]
+searching = "Recherche de caméras sur le réseau …"
+none = "Aucune caméra trouvée"
+found = "{n} caméra(s) trouvée(s)"
+untested = "Modèle non testé (pris en charge : C510W, C630)"
+
+[side]
+found = "Sur le réseau"
+search = "Rechercher"
+connect = "Connecter"
+saved = "Enregistrées"
+remove = "Supprimer"
+manual = "Ajouter une caméra manuellement"
+
+[dlg]
+title = "Connexion à la caméra"
+host = "Adresse IP"
+name = "Nom"
+password = "Mot de passe Tapo"
+password_hint = "Mot de passe de votre compte TP-Link/Tapo – le même que pour vous connecter à l’application. L’e-mail ou le nom d’utilisateur du compte n’est pas nécessaire : en local, la caméra ne vérifie que le mot de passe (le programme se connecte en interne en tant que « admin »)."
+rtsp_title = "Vidéo en direct (compte caméra)"
+rtsp_user = "Nom d’utilisateur"
+rtsp_password = "Mot de passe"
+rtsp_hint = "À créer dans l’application Tapo : caméra › Paramètres › Paramètres avancés › Compte de la caméra."
+save = "Enregistrer la caméra"
+save_password = "Enregistrer les mots de passe"
+
+[main]
+choose = "Choisissez ou recherchez une caméra à gauche"
+disconnect = "Déconnecter"
+refresh = "Actualiser l’état"
+
+[live]
+title = "Vidéo en direct"
+start = "Démarrer"
+stop = "Arrêter"
+sd = "SD"
+hd = "HD"
+copy_url = "Copier l’URL RTSP"
+external = "Ouvrir à l’extérieur"
+external_hint = "Ouvrir dans le lecteur par défaut (p. ex. VLC) – avec le son"
+need_account = "Saisissez le compte caméra pour la vidéo en direct (fenêtre de connexion)"
+privacy = "Mode confidentialité actif"
+connecting = "Connexion de la vidéo …"
+unsupported = "Le format vidéo {codec} n’est pas décodé en interne – utilisez « Ouvrir à l’extérieur »"
+error = "Erreur vidéo : {err}"
+stopped = "Vidéo arrêtée"
+
+[ptz]
+title = "Orientation"
+step = "Pas"
+keys_hint = "Astuce : les flèches du clavier déplacent la caméra"
+calibrate = "Calibrer le moteur"
+
+[presets]
+title = "Positions enregistrées"
+none = "Aucune position enregistrée"
+goto = "Aller à la position"
+delete = "Supprimer"
+name = "Nom de la position"
+save = "Enregistrer"
+
+[ctl]
+title = "Paramètres"
+privacy = "Mode confidentialité"
+motion = "Détection de mouvement"
+sensitivity = "Sensibilité :"
+person = "Détection de personnes"
+autotrack = "Suivi des mouvements"
+alarm = "Alarme lors d’une détection"
+led = "LED d’état"
+flip = "Retourner l’image (180°)"
+nightvision = "Vision nocturne :"
+spotlight = "Projecteur :"
+siren = "Sirène :"
+siren_start = "Déclencher"
+siren_stop = "Arrêter"
+volume = "Volume"
+unsupported = "Non pris en charge par cette caméra"
+
+[nv]
+auto = "Auto"
+on = "Activée"
+off = "Désactivée"
+
+[sens]
+low = "Faible"
+normal = "Normale"
+high = "Élevée"
+
+[info]
+title = "Informations sur l’appareil"
+model = "Modèle"
+name = "Nom"
+firmware = "Firmware"
+hardware = "Matériel"
+mac = "Adresse MAC"
+protocol = "Protocole"
+sdcard = "Carte SD"
+
+[sys]
+reboot = "Redémarrer la caméra"
+reboot_confirm = "Vraiment redémarrer ?"

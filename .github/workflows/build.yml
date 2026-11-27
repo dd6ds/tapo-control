@@ -1,0 +1,149 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # ---------------------------------------------------------------- Linux, Windows, macOS
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    env:
+      # Optionales Code-Signing für Windows: Repository-Secrets
+      #   WINDOWS_PFX_BASE64  = base64 der .pfx-Datei
+      #   WINDOWS_PFX_PASSWORD = Passwort der .pfx-Datei
+      HAS_WINDOWS_CERT: ${{ secrets.WINDOWS_PFX_BASE64 != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-amd64,   os: ubuntu-22.04,     target: x86_64-unknown-linux-gnu }
+          - { name: linux-arm64,   os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+          - { name: windows-amd64, os: windows-latest,   target: x86_64-pc-windows-msvc }
+          - { name: windows-arm64, os: windows-11-arm,   target: aarch64-pc-windows-msvc }
+          - { name: macos-arm64,   os: macos-15,         target: aarch64-apple-darwin }
+          - { name: macos-amd64,   os: macos-15,         target: x86_64-apple-darwin }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust installieren
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      # OpenSSL wird mitkompiliert und braucht dafür Perl
+      - name: Perl sicherstellen (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command perl -ErrorAction SilentlyContinue)) {
+            choco install strawberryperl -y --no-progress
+            "C:\Strawberry\perl\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          }
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Tests
+        if: "!contains(matrix.target, 'x86_64-apple')"
+        run: cargo test --release --target ${{ matrix.target }}
+
+      - name: Bauen
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Windows-EXE signieren
+        if: runner.os == 'Windows' && env.HAS_WINDOWS_CERT == 'true'
+        shell: pwsh
+        env:
+          PFX_B64: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          PFX_PASS: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP "sign.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_B64))
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter signtool.exe |
+            Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName | Select-Object -Last 1
+          $exe = "target/${{ matrix.target }}/release/tapo-control.exe"
+          & $signtool.FullName sign /fd sha256 /tr http://time.certum.pl /td sha256 /d "Tapo Control" /f $pfx /p $env:PFX_PASS $exe
+          if ($LASTEXITCODE -ne 0) { Remove-Item $pfx; exit 1 }
+          Remove-Item $pfx
+          & $signtool.FullName verify /pa /v $exe | Select-String "Issued to|Signing Certificate Chain|Successfully verified"
+
+      - name: Paket erstellen (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/${{ matrix.target }}/release/tapo-control dist/
+          cp README.md LICENSE dist/
+          tar -C dist -czf tapo-control-${{ matrix.name }}.tar.gz .
+
+      - name: Paket erstellen (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/tapo-control.exe dist/
+          Copy-Item README.md, LICENSE dist/
+          Compress-Archive -Path dist/* -DestinationPath tapo-control-${{ matrix.name }}.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tapo-control-${{ matrix.name }}
+          path: tapo-control-${{ matrix.name }}.*
+
+  # ---------------------------------------------------------------- FreeBSD (VM)
+  freebsd:
+    name: freebsd-${{ matrix.arch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: In FreeBSD-VM bauen
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.3"
+          arch: ${{ matrix.arch == 'arm64' && 'aarch64' || 'x86_64' }}
+          usesh: true
+          mem: 8192
+          prepare: |
+            pkg install -y rust pkgconf
+          run: |
+            # FreeBSD bringt OpenSSL im Basissystem mit → nicht mitkompilieren
+            cargo test --release --no-default-features --features gui
+            cargo build --release --no-default-features --features gui
+            mkdir -p dist
+            cp target/release/tapo-control README.md LICENSE dist/
+            tar -C dist -czf tapo-control-freebsd-${{ matrix.arch }}.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tapo-control-freebsd-${{ matrix.arch }}
+          path: tapo-control-freebsd-${{ matrix.arch }}.tar.gz
+
+  # ---------------------------------------------------------------- Release bei Tag v*
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, freebsd]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*

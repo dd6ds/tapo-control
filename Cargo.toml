@@ -1,0 +1,65 @@
+[package]
+name = "tapo-control"
+version = "0.2.0"
+edition = "2021"
+description = "Mehrsprachige Desktop-App und CLI zur lokalen Steuerung von TP-Link Tapo Kameras (C510W, C630)"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "tapo-control"
+path = "src/main.rs"
+
+[features]
+default = ["gui", "vendored-openssl"]
+# Grafische Oberfläche (egui) inkl. Livebild
+gui = ["dep:eframe", "dep:retina", "dep:tokio", "dep:futures", "dep:url", "dep:openh264"]
+# OpenSSL mitkompilieren (empfohlen für Cross-Builds, Windows und macOS)
+vendored-openssl = ["openssl/vendored"]
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.8"
+base64 = "0.22"
+hex = "0.4"
+rand = "0.8"
+md-5 = "0.10"
+sha2 = "0.10"
+sha1 = "0.10"
+hmac = "0.12"
+hkdf = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+ccm = "0.5"
+p256 = { version = "0.13", features = ["arithmetic"] }
+crc32fast = "1"
+dns-lookup = "2"
+socket2 = { version = "0.5", features = ["all"] }
+if-addrs = "0.13"
+clap = { version = "4", features = ["derive", "env"] }
+openssl = "0.10"
+log = "0.4"
+env_logger = "0.11"
+sys-locale = "0.3"
+directories = "6"
+
+eframe = { version = "0.33", optional = true }
+retina = { version = "0.4", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"], optional = true }
+futures = { version = "0.3", optional = true }
+url = { version = "2", optional = true }
+openh264 = { version = "0.9", optional = true }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_Console"] }
+
+[build-dependencies]
+winresource = "0.1.34"

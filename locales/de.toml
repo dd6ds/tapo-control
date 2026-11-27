@@ -1,0 +1,132 @@
+# Deutsch
+[common]
+on = "Ein"
+off = "Aus"
+yes = "Ja"
+no = "Nein"
+error = "Fehler"
+
+[err]
+invalid_auth = "Anmeldung fehlgeschlagen – bitte das Passwort des TP-Link/Tapo-Kontos prüfen"
+locked = "Kamera hat die Anmeldung vorübergehend gesperrt – bitte in {sec} s erneut versuchen"
+device = "Kamera meldet Fehler"
+connect = "Verbindung fehlgeschlagen: {err}"
+
+[cli]
+need_host = "Bitte die Kamera-IP mit --host angeben"
+need_password = "Bitte das Tapo-Passwort mit --password oder TAPO_PASSWORD angeben"
+no_gui = "Diese Version wurde ohne grafische Oberfläche gebaut. Hilfe: tapo-control --help"
+
+[status]
+connecting = "Verbinde mit {host} …"
+connected_via = "Verbunden ({proto})"
+connected = "Verbunden mit {name} ({model})"
+disconnected = "Verbindung getrennt"
+ok = "Erledigt"
+calibrating = "Motor wird kalibriert …"
+preset_saved = "Position „{name}“ gespeichert"
+rebooting = "Kamera startet neu …"
+
+[discover]
+searching = "Suche Kameras im Netzwerk …"
+none = "Keine Kameras gefunden"
+found = "{n} Kamera(s) gefunden"
+untested = "Modell nicht getestet (unterstützt: C510W, C630)"
+
+[side]
+found = "Im Netzwerk"
+search = "Suchen"
+connect = "Verbinden"
+saved = "Gespeichert"
+remove = "Entfernen"
+manual = "Kamera manuell hinzufügen"
+
+[dlg]
+title = "Mit Kamera verbinden"
+host = "IP-Adresse"
+name = "Name"
+password = "Tapo-Passwort"
+password_hint = "Passwort Ihres TP-Link-/Tapo-Kontos – dasselbe wie beim Login in der App. Ihre Konto-E-Mail bzw. Ihr Benutzername wird nicht benötigt: Die Kamera kennt lokal nur das Passwort (intern meldet sich das Programm als „admin“ an)."
+rtsp_title = "Livebild (Kamerakonto)"
+rtsp_user = "Benutzername"
+rtsp_password = "Passwort"
+rtsp_hint = "In der Tapo-App anlegen: Kamera › Einstellungen › Erweiterte Einstellungen › Kamerakonto."
+save = "Kamera speichern"
+save_password = "Passwörter speichern"
+
+[main]
+choose = "Links eine Kamera auswählen oder suchen"
+disconnect = "Trennen"
+refresh = "Status aktualisieren"
+
+[live]
+title = "Livebild"
+start = "Start"
+stop = "Stopp"
+sd = "SD"
+hd = "HD"
+copy_url = "RTSP-URL kopieren"
+external = "Extern öffnen"
+external_hint = "Im Standard-Player (z. B. VLC) öffnen – auch mit Ton"
+need_account = "Für das Livebild das Kamerakonto eintragen (Verbinden-Dialog)"
+privacy = "Privatsphäre-Modus aktiv"
+connecting = "Verbinde Livebild …"
+unsupported = "Videoformat {codec} wird intern nicht dekodiert – bitte „Extern öffnen“ verwenden"
+error = "Livebild-Fehler: {err}"
+stopped = "Livebild gestoppt"
+
+[ptz]
+title = "Schwenken & Neigen"
+step = "Schrittweite"
+keys_hint = "Tipp: Pfeiltasten bewegen die Kamera"
+calibrate = "Motor kalibrieren"
+
+[presets]
+title = "Gespeicherte Positionen"
+none = "Keine Positionen gespeichert"
+goto = "Position anfahren"
+delete = "Löschen"
+name = "Name der Position"
+save = "Speichern"
+
+[ctl]
+title = "Einstellungen"
+privacy = "Privatsphäre-Modus"
+motion = "Bewegungserkennung"
+sensitivity = "Empfindlichkeit:"
+person = "Personenerkennung"
+autotrack = "Bewegungsverfolgung"
+alarm = "Alarm bei Erkennung"
+led = "Status-LED"
+flip = "Bild drehen (180°)"
+nightvision = "Nachtsicht:"
+spotlight = "Spotlight:"
+siren = "Sirene:"
+siren_start = "Auslösen"
+siren_stop = "Stopp"
+volume = "Lautstärke"
+unsupported = "Von dieser Kamera nicht unterstützt"
+
+[nv]
+auto = "Auto"
+on = "Ein"
+off = "Aus"
+
+[sens]
+low = "Niedrig"
+normal = "Normal"
+high = "Hoch"
+
+[info]
+title = "Geräteinformationen"
+model = "Modell"
+name = "Name"
+firmware = "Firmware"
+hardware = "Hardware"
+mac = "MAC-Adresse"
+protocol = "Protokoll"
+sdcard = "SD-Karte"
+
+[sys]
+reboot = "Kamera neu starten"
+reboot_confirm = "Wirklich neu starten?"
